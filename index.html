@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<title>Comprensió lectora</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; background:#f7f9fc; }
+h2 { color:#97972a; }
+.question { margin-bottom: 15px; padding:10px; background:white; border-radius:8px; }
+button { padding: 10px 15px; font-size: 16px; background:#2a6f97; color:white; border:none; border-radius:8px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<h2>Text</h2>
+<p>
+En Joan va anar d'excursió a la muntanya amb la seua classe. Feia bon temps i els ocells cantaven.
+Van caminar per un sender i van veure un riu molt clar. Després de dinar, van jugar i van fer fotos.
+Joan estava molt content perquè li agradava la natura.
+</p>
+
+<h2>Preguntes</h2>
+<form id="quiz">
+
+<div class="question">
+<p>1. On va anar Joan?</p>
+<input type="radio" name="q1" value="a"> a) A la platja<br>
+<input type="radio" name="q1" value="b"> b) A la muntanya<br>
+<input type="radio" name="q1" value="c"> c) Al cinema
+</div>
+
+<div class="question">
+<p>2. Amb qui va anar?</p>
+<input type="radio" name="q2" value="a"> a) Amb la família<br>
+<input type="radio" name="q2" value="b"> b) Amb amics del parc<br>
+<input type="radio" name="q2" value="c"> c) Amb la seua classe
+</div>
+
+<div class="question">
+<p>3. Per on caminaven?</p>
+<input type="radio" name="q3" value="a"> a) Per un sender<br>
+<input type="radio" name="q3" value="b"> b) Per una carretera<br>
+<input type="radio" name="q3" value="c"> c) Per la ciutat
+</div>
+
+<div class="question">
+<p>4. Què van fer després de dinar?</p>
+<input type="radio" name="q4" value="a"> a) Van dormir<br>
+<input type="radio" name="q4" value="b"> b) Van jugar i fer fotos<br>
+<input type="radio" name="q4" value="c"> c) Van tornar a casa
+</div>
+
+<div class="question">
+<p>5. Com estava Joan?</p>
+<input type="radio" name="q5" value="a"> a) Trist<br>
+<input type="radio" name="q5" value="b"> b) Enfadat<br>
+<input type="radio" name="q5" value="c"> c) Content
+</div>
+
+<button type="button" onclick="corregir()">Corregir</button>
+</form>
+
+<h3 id="resultat"></h3>
+
+<script>
+function corregir() {
+    const correctes = { q1:"b", q2:"c", q3:"a", q4:"b", q5:"c" };
+    let encerts = 0;
+
+    for (let q in correctes) {
+        let opcions = document.getElementsByName(q);
+        for (let op of opcions) {
+            if (op.checked && op.value === correctes[q]) {
+                encerts++;
+            }
+        }
+    }
+
+    document.getElementById("resultat").textContent = "Has encertat " + encerts + " de 5 preguntes.";
+}
+</script>
+
+</body>
+</html>
