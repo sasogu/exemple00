@@ -5,63 +5,197 @@
 <meta charset="UTF-8">
 <title>Comprensió lectora</title>
 <style>
-body { font-family: Arial, sans-serif; margin: 20px; background:#f7f9fc; }
-h2 { color:#97972a; }
-.question { margin-bottom: 15px; padding:10px; background:white; border-radius:8px; }
-button { padding: 10px 15px; font-size: 16px; background:#2a6f97; color:white; border:none; border-radius:8px; cursor:pointer; }
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e9f2ff 0%, #f9fbff 45%, #eef7f1 100%);
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+.contenidor {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 24px;
+}
+
+.targeta {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    box-shadow: 0 18px 45px rgba(31, 41, 55, 0.12);
+    overflow: hidden;
+}
+
+.capcalera {
+    padding: 28px 28px 18px;
+    background: linear-gradient(135deg, #2a6f97, #4aa3df);
+    color: white;
+}
+
+.capcalera h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.capcalera p {
+    margin: 8px 0 0;
+    opacity: 0.95;
+}
+
+.contingut {
+    padding: 28px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #1f4e79;
+    font-size: 1.35rem;
+}
+
+.text {
+    background: #f8fbff;
+    border-left: 5px solid #4aa3df;
+    padding: 18px 18px 18px 20px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.question {
+    margin-bottom: 16px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(31, 41, 55, 0.05);
+}
+
+.question p {
+    margin: 0 0 10px;
+    font-weight: 700;
+    color: #17324d;
+}
+
+.question label {
+    display: block;
+    padding: 8px 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.question label:hover {
+    background: #f2f8ff;
+    transform: translateX(2px);
+}
+
+.question input {
+    margin-right: 8px;
+    accent-color: #2a6f97;
+}
+
+button {
+    margin-top: 10px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #2a6f97, #4aa3df);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(42, 111, 151, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px rgba(42, 111, 151, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#resultat {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #ecfdf3;
+    color: #651643;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    font-weight: 700;
+    min-height: 24px;
+}
 </style>
 </head>
 <body>
 
+<div class="contenidor">
+<div class="targeta">
+<div class="capcalera">
+    <h1>Comprensió lectora</h1>
+    <p>Llig el text i respon les preguntes.</p>
+</div>
+
+<div class="contingut">
 <h2>Text</h2>
+<div class="text">
 <p>
 En Joan va anar d'excursió a la muntanya amb la seua classe. Feia bon temps i els ocells cantaven.
 Van caminar per un sender i van veure un riu molt clar. Després de dinar, van jugar i van fer fotos.
 Joan estava molt content perquè li agradava la natura.
 </p>
+</div>
 
 <h2>Preguntes</h2>
 <form id="quiz">
 
 <div class="question">
 <p>1. On va anar Joan?</p>
-<input type="radio" name="q1" value="a"> a) A la platja<br>
-<input type="radio" name="q1" value="b"> b) A la muntanya<br>
-<input type="radio" name="q1" value="c"> c) Al cinema
+<label><input type="radio" name="q1" value="a">a) A la platja</label>
+<label><input type="radio" name="q1" value="b">b) A la muntanya</label>
+<label><input type="radio" name="q1" value="c">c) Al cinema</label>
 </div>
 
 <div class="question">
 <p>2. Amb qui va anar?</p>
-<input type="radio" name="q2" value="a"> a) Amb la família<br>
-<input type="radio" name="q2" value="b"> b) Amb amics del parc<br>
-<input type="radio" name="q2" value="c"> c) Amb la seua classe
+<label><input type="radio" name="q2" value="a">a) Amb la família</label>
+<label><input type="radio" name="q2" value="b">b) Amb amics del parc</label>
+<label><input type="radio" name="q2" value="c">c) Amb la seua classe</label>
 </div>
 
 <div class="question">
 <p>3. Per on caminaven?</p>
-<input type="radio" name="q3" value="a"> a) Per un sender<br>
-<input type="radio" name="q3" value="b"> b) Per una carretera<br>
-<input type="radio" name="q3" value="c"> c) Per la ciutat
+<label><input type="radio" name="q3" value="a">a) Per un sender</label>
+<label><input type="radio" name="q3" value="b">b) Per una carretera</label>
+<label><input type="radio" name="q3" value="c">c) Per la ciutat</label>
 </div>
 
 <div class="question">
 <p>4. Què van fer després de dinar?</p>
-<input type="radio" name="q4" value="a"> a) Van dormir<br>
-<input type="radio" name="q4" value="b"> b) Van jugar i fer fotos<br>
-<input type="radio" name="q4" value="c"> c) Van tornar a casa
+<label><input type="radio" name="q4" value="a">a) Van dormir</label>
+<label><input type="radio" name="q4" value="b">b) Van jugar i fer fotos</label>
+<label><input type="radio" name="q4" value="c">c) Van tornar a casa</label>
 </div>
 
 <div class="question">
 <p>5. Com estava Joan?</p>
-<input type="radio" name="q5" value="a"> a) Trist<br>
-<input type="radio" name="q5" value="b"> b) Enfadat<br>
-<input type="radio" name="q5" value="c"> c) Content
+<label><input type="radio" name="q5" value="a">a) Trist</label>
+<label><input type="radio" name="q5" value="b">b) Enfadat</label>
+<label><input type="radio" name="q5" value="c">c) Content</label>
 </div>
 
 <button type="button" onclick="corregir()">Corregir</button>
 </form>
 
 <h3 id="resultat"></h3>
+</div>
+</div>
+</div>
 
 <script>
 function corregir() {
